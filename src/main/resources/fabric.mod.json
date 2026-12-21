@@ -5,7 +5,7 @@
 	"name": "Data Packs Menu",
 	"description": "This is an example description! Tell everyone what your mod is about!",
 	"authors": [
-		"Me!"
+		"Frostbyte Forge"
 	],
 	"contact": {
 		"homepage": "https://fabricmc.net/",
@@ -14,11 +14,6 @@
 	"license": "CC0-1.0",
 	"icon": "assets/data-packs-menu/icon.png",
 	"environment": "*",
-	"entrypoints": {
-		"main": [
-			"frostbyteforge.datapacksmenu.DataPacksMenu"
-		]
-	},
 	"mixins": [
 		"data-packs-menu.mixins.json"
 	],
