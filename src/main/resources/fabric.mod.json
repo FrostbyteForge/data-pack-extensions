@@ -3,7 +3,7 @@
 	"id": "data-packs-menu",
 	"version": "${version}",
 	"name": "Data Packs Menu",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "Adds a data pack selection screen to the world options menu.",
 	"authors": [
 		"Frostbyte Forge"
 	],
