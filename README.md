@@ -1,3 +1,3 @@
-# Data Packs Menu
+# Data Pack Extensions
 
-Adds a data pack selection screen to the world options menu. (Compatible with respackopts)
+Adds some useful features relating to data packs.

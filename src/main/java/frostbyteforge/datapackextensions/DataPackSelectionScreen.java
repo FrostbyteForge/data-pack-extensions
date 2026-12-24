@@ -1,4 +1,4 @@
-package frostbyteforge.datapacksmenu;
+package frostbyteforge.datapackextensions;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
@@ -8,7 +8,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.packs.repository.PackRepository;
 import net.minecraft.world.level.storage.LevelResource;
 
-import java.nio.file.Path;
 import java.util.function.Consumer;
 
 public class DataPackSelectionScreen extends PackSelectionScreen {

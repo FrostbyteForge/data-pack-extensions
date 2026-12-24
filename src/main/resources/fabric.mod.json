@@ -15,7 +15,7 @@
 	"icon": "assets/data-packs-menu/icon.png",
 	"environment": "*",
 	"mixins": [
-		"data-packs-menu.mixins.json"
+      "data-pack-extensions.json"
 	],
 	"depends": {
 		"fabricloader": ">=0.20.1",

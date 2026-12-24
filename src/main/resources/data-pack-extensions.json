@@ -1,6 +1,6 @@
 {
 	"required": true,
-	"package": "frostbyteforge.datapacksmenu.mixin",
+	"package": "frostbyteforge.datapackextensions.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"injectors": {
 		"defaultRequire": 1
