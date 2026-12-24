@@ -9,8 +9,11 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.permissions.Permissions;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -24,7 +27,7 @@ public class DataPackExtensions implements ModInitializer {
 
     public static MinecraftServer server;
 
-    public static KeyMapping keyMapping;
+    public static Map<String, KeyMapping> keyMapping = new HashMap<>();
 
     @Override
     public void onInitialize() {
@@ -34,19 +37,41 @@ public class DataPackExtensions implements ModInitializer {
         ServerLifecycleEvents.SERVER_STOPPING.register(minecraftServer -> server = null);
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            while (keyMapping.consumeClick() && server != null) {
+            while (keyMapping.get("OpenDataPacks").consumeClick() && server != null) {
                 Minecraft.getInstance().setScreenAndShow(new DataPackSelectionScreen(server, null));
+            }
+
+            while (keyMapping.get("ReloadDataPacks").consumeClick() && server != null) {
+                assert client.player != null;
+                if (client.player.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER)) {
+                    client.player.connection.sendCommand("reload");
+                }
             }
         });
     }
 
     private static void registerKeybinds() {
-        keyMapping = KeyMappingHelper.registerKeyMapping(
-                new KeyMapping(
-                        "Open Data Pack Selection Screen",
-                        InputConstants.Type.KEYBOARD,
-                        InputConstants.KEY_M,
-                        KEYMAPPING_CATEGORY
+        keyMapping.put(
+                "OpenDataPacks",
+                KeyMappingHelper.registerKeyMapping(
+                        new KeyMapping(
+                                "Open Data Pack Selection Screen",
+                                InputConstants.Type.KEYBOARD,
+                                InputConstants.KEY_M,
+                                KEYMAPPING_CATEGORY
+                        )
+                )
+        );
+
+        keyMapping.put(
+                "ReloadDataPacks",
+                KeyMappingHelper.registerKeyMapping(
+                        new KeyMapping(
+                                "Reload Data Packs",
+                                InputConstants.Type.KEYBOARD,
+                                InputConstants.KEY_N,
+                                KEYMAPPING_CATEGORY
+                        )
                 )
         );
     }
