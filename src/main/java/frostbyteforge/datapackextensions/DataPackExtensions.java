@@ -37,11 +37,11 @@ public class DataPackExtensions implements ModInitializer {
         ServerLifecycleEvents.SERVER_STOPPING.register(minecraftServer -> server = null);
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            while (keyMappings.get("OpenDataPacks").consumeClick() && server != null) {
+            if (keyMappings.get("OpenDataPacks").consumeClick() && server != null) {
                 Minecraft.getInstance().setScreenAndShow(new DataPackSelectionScreen(server, null));
             }
 
-            while (keyMappings.get("ReloadDataPacks").consumeClick() && server != null) {
+            if (keyMappings.get("ReloadDataPacks").consumeClick() && server != null) {
                 assert client.player != null;
                 if (client.player.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER)) {
                     client.player.connection.sendCommand("reload");

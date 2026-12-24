@@ -12,6 +12,7 @@
 		"WorldOptionsMixin",
 		"OptionsScreenMixin",
 		"MultiPackResourceManagerMixin",
-		"PackSelectionModelMixin"
+		"PackSelectionModelMixin",
+		"EntityDataAccessorMixin"
 	]
 }
