@@ -18,6 +18,8 @@ public class DataPackSelectionScreen extends PackSelectionScreen {
                     @Override
                     public void accept(PackRepository packRepository) {
                         Minecraft.getInstance().setScreenAndShow(parent);
+
+                        server.reloadResources(server.getPackRepository().getSelectedIds());
                     }
                 },
                 server.getWorldPath(LevelResource.DATAPACK_DIR),
