@@ -15,3 +15,7 @@ This mod adds a global data packs menu next to the resource packs menu. All data
 # Modifying Player Data
 
 This mod bypasses the player check when using /data, so you can modify player data.
+
+# Mod Requirement Check
+
+This mod includes a built-in predicate `data-pack-extensions:exists` that you can use in you data pack to check if the mod is present. This helps prevent issues like trying to modify player data if the mod isn't installed.
