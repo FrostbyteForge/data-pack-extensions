@@ -19,3 +19,29 @@ This mod bypasses the player check when using /data, so you can modify player da
 # Mod Check
 
 This mod includes a built-in function to check if it's installed to prevent issues like your data pack trying to modify player data without the mod being installed. You can run the check with `execute if function data-pack-extensions:exists run (command)`
+
+# Recipes With Component Checks On Inputs
+
+Using this mod, custom recipes can check for components on the inputs. Example:
+
+``` json
+{
+  "type": "crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "diamond",
+      "components": {
+        "custom_data": {
+          "magic": true
+        }
+      }
+    }
+  ],
+  "result": {
+    "id": "diamond_block"
+  }
+}
+
+```
+
+Using this recipe, a diamond with the custom data {magic:true} can be crafted into a diamond block.
