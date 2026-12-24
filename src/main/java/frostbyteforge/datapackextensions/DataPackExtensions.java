@@ -4,30 +4,30 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
-import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
-import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.Commands;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.permissions.Permissions;
 
-import java.util.ArrayList;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 public class DataPackExtensions implements ModInitializer {
     public static final String MOD_ID = "data-pack-extensions";
 
+    public static final Path GLOBAL_DATA_PACKS_DIRECTORY = FabricLoader.getInstance().getGameDir().resolve("datapacks");
+
     private static final KeyMapping.Category KEYMAPPING_CATEGORY = KeyMapping.Category.register(id("data-pack-extensions"));
 
     public static MinecraftServer server;
 
-    public static Map<String, KeyMapping> keyMapping = new HashMap<>();
+    public static Map<String, KeyMapping> keyMappings = new HashMap<>();
 
     @Override
     public void onInitialize() {
@@ -37,21 +37,27 @@ public class DataPackExtensions implements ModInitializer {
         ServerLifecycleEvents.SERVER_STOPPING.register(minecraftServer -> server = null);
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            while (keyMapping.get("OpenDataPacks").consumeClick() && server != null) {
+            while (keyMappings.get("OpenDataPacks").consumeClick() && server != null) {
                 Minecraft.getInstance().setScreenAndShow(new DataPackSelectionScreen(server, null));
             }
 
-            while (keyMapping.get("ReloadDataPacks").consumeClick() && server != null) {
+            while (keyMappings.get("ReloadDataPacks").consumeClick() && server != null) {
                 assert client.player != null;
                 if (client.player.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER)) {
                     client.player.connection.sendCommand("reload");
                 }
             }
         });
+
+        try {
+            Files.createDirectories(GLOBAL_DATA_PACKS_DIRECTORY);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     private static void registerKeybinds() {
-        keyMapping.put(
+        keyMappings.put(
                 "OpenDataPacks",
                 KeyMappingHelper.registerKeyMapping(
                         new KeyMapping(
@@ -63,7 +69,7 @@ public class DataPackExtensions implements ModInitializer {
                 )
         );
 
-        keyMapping.put(
+        keyMappings.put(
                 "ReloadDataPacks",
                 KeyMappingHelper.registerKeyMapping(
                         new KeyMapping(

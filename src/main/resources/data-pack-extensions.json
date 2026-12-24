@@ -8,7 +8,10 @@
 	"overwrites": {
 		"requireAnnotations": true
 	},
-	"client": [
-		"WorldOptionsMixin"
+	"mixins": [
+		"WorldOptionsMixin",
+		"OptionsScreenMixin",
+		"MultiPackResourceManagerMixin",
+		"PackSelectionModelMixin"
 	]
 }
