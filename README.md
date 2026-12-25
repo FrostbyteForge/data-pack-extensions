@@ -70,7 +70,7 @@ This mod adds a break block trigger for both advancements and enchantments.
 }
 ```
 
-This advancement would grant a player 100 experience the first time they break a diamond block.
+This advancement would grant a player 100 experience the first time they break a diamond block. This feature can be disabled in the mod's settings. Any advancements that use this feature will not be loaded.
 
 **Enchantment Example**:
 
@@ -111,4 +111,8 @@ This advancement would grant a player 100 experience the first time they break a
 }
 ```
 
-This enchantment plays the level up sound when you break a diamond block with a pickaxe that has this enchantment.
+This enchantment plays the level up sound when you break a diamond block with a pickaxe that has this enchantment. This feature can be disabled in the mod's settings. Any enchantments that use this feature will not be loaded.
+
+# Experimental Features Bypass
+
+This mod bypasses the warning about using experimental features when joining a world. This feature can be disabled in the mod's settings.

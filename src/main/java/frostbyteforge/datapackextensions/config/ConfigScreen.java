@@ -56,6 +56,15 @@ public class ConfigScreen {
                         .build()
         );
 
+        generalCategory.addEntry(configBuilder.entryBuilder().startBooleanToggle(
+                                Component.literal("Bypass Experimental Features Warnings"),
+                                ModConfig.bypassExperimentalFeaturesWarnings
+                        ).setDefaultValue(true)
+                        .setTooltip(Component.literal("Determines whether or not the mod will bypass experimental features warnings"))
+                        .setSaveConsumer(newValue -> ModConfig.bypassExperimentalFeaturesWarnings = newValue)
+                        .build()
+        );
+
         configBuilder.setSavingRunnable(() -> {
             ModConfig.saveModConfig();
 

@@ -61,7 +61,10 @@ public class DataPackExtensions implements ModInitializer {
 
         try {
             Files.createDirectories(GLOBAL_DATA_PACKS_DIRECTORY);
-            GlobalDataPacksScreen.setEnabledPacks();
+
+            if (!Files.exists(GlobalDataPacksScreen.ENABLED_PACKS_PATH)) {
+                GlobalDataPacksScreen.setEnabledPacks();
+            }
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

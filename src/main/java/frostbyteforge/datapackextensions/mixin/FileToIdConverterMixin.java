@@ -1,4 +1,4 @@
-package frostbyteforge.datapackextensions.mixin.break_block;
+package frostbyteforge.datapackextensions.mixin;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;

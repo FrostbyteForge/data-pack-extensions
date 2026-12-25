@@ -15,6 +15,8 @@
 		"pack/PackSelectionModelMixin",
 		"EntityDataAccessorMixin",
 		"IngredientMixin",
-		"break_block/FileToIdConverterMixin"
+		"FileToIdConverterMixin",
+		"experimental/PrimaryLevelDataMixin",
+		"experimental/WorldOpenFlowsMixin"
 	]
 }
