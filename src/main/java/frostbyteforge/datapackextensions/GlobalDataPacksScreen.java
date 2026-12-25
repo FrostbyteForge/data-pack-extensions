@@ -41,17 +41,15 @@ public class GlobalDataPacksScreen extends PackSelectionScreen {
                 new Consumer<PackRepository>() {
                     @Override
                     public void accept(PackRepository packRepository) {
-                        try (FileWriter fileWriter = new FileWriter(ENABLED_PACKS_PATH.toFile())) {
-                            if (!Files.exists(ENABLED_PACKS_PATH)) {
-                                Files.createFile(ENABLED_PACKS_PATH);
-                            }
-
-                            GSON.toJson(packRepository.getSelectedIds(), fileWriter);
+                        try {
+                            Files.writeString(ENABLED_PACKS_PATH, GSON.toJson(packRepository.getSelectedIds()));
                         } catch (IOException e) {
                             throw new RuntimeException(e);
                         }
 
-                        DataPackExtensions.server.reloadResources(DataPackExtensions.server.getPackRepository().getSelectedIds());
+                        if (DataPackExtensions.server != null) {
+                            DataPackExtensions.server.reloadResources(DataPackExtensions.server.getPackRepository().getSelectedIds());
+                        }
 
                         Minecraft.getInstance().setScreenAndShow(parent);
                     }

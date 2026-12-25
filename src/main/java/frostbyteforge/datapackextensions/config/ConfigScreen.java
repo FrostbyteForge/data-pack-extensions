@@ -1,0 +1,51 @@
+package frostbyteforge.datapackextensions.config;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import frostbyteforge.datapackextensions.DataPackExtensions;
+import me.shedaniel.clothconfig2.api.ConfigBuilder;
+import me.shedaniel.clothconfig2.api.ConfigCategory;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
+
+import java.io.IOException;
+import java.nio.file.Files;
+
+public class ConfigScreen {
+    public Screen createConfigScreen(Screen parent) {
+        ConfigBuilder configBuilder = ConfigBuilder.create()
+                .setTitle(Component.literal("Data Pack Extensions Config"))
+                .setParentScreen(parent);
+
+        ConfigCategory generalCategory = configBuilder.getOrCreateCategory(Component.literal("General"));
+
+        generalCategory.addEntry(configBuilder.entryBuilder().startBooleanToggle(
+                Component.literal("Can Modify Player Data"),
+                ModConfig.canModifyPlayerData
+                ).setDefaultValue(true)
+                .setTooltip(Component.literal("Determines whether or not the /data command can modify player data."))
+                .setSaveConsumer(newValue -> ModConfig.canModifyPlayerData = newValue)
+                .build()
+        );
+
+        generalCategory.addEntry(configBuilder.entryBuilder().startBooleanToggle(
+                Component.literal("Component Checks In Recipe Inputs"),
+                ModConfig.recipeInputsUseComponents
+                ).setDefaultValue(true)
+                .setTooltip(Component.literal("Determines whether or not custom recipes can check for item components on inputs"))
+                .setSaveConsumer(newValue -> ModConfig.recipeInputsUseComponents = newValue)
+                .build()
+        );
+
+        configBuilder.setSavingRunnable(() -> {
+            ModConfig.saveModConfig();
+
+            if (DataPackExtensions.server != null) {
+                DataPackExtensions.server.reloadResources(DataPackExtensions.server.getPackRepository().getSelectedIds());
+            }
+        });
+;
+        return configBuilder.build();
+    }
+}

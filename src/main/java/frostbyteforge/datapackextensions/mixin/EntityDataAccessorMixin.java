@@ -2,6 +2,7 @@ package frostbyteforge.datapackextensions.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import frostbyteforge.datapackextensions.config.ModConfig;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.commands.data.EntityDataAccessor;
 import net.minecraft.util.ProblemReporter;
@@ -29,7 +30,7 @@ public class EntityDataAccessorMixin {
             method = "setData"
     )
    void skipPlayerCheck(CompoundTag tag, Operation<Void> original) {
-        if (entity instanceof Player) {
+        if (entity instanceof Player && ModConfig.canModifyPlayerData) {
             UUID uuid = this.entity.getUUID();
 
             try (ProblemReporter.ScopedCollector reporter = new ProblemReporter.ScopedCollector(this.entity.problemPath(), LOGGER)) {

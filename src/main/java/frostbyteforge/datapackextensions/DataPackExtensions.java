@@ -1,6 +1,7 @@
 package frostbyteforge.datapackextensions;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import frostbyteforge.datapackextensions.config.ModConfig;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
@@ -31,6 +32,8 @@ public class DataPackExtensions implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        ModConfig.loadModConfig();
+
         registerKeybinds();
 
         ServerLifecycleEvents.SERVER_STARTED.register(minecraftServer -> server = minecraftServer);

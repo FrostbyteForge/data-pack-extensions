@@ -14,7 +14,7 @@ This mod adds a global data packs menu next to the resource packs menu. All data
 
 # Modifying Player Data
 
-This mod bypasses the player check when using /data, so you can modify player data.
+This mod bypasses the player check when using /data, so you can modify player data. This feature can be disabled in the mod's settings.
 
 # Mod Check
 
@@ -44,4 +44,4 @@ Using this mod, custom recipes can check for components on the inputs. Example:
 
 ```
 
-Using this recipe, a diamond with the custom data {magic:true} can be crafted into a diamond block.
+Using this recipe, a diamond with the custom data {magic:true} can be crafted into a diamond block. This feature can be disabled in the mod's settings. Data packs with component checks will still be loaded if the feature is disabled, but the component check will be skipped.
