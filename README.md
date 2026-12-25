@@ -45,3 +45,70 @@ Using this mod, custom recipes can check for components on the inputs. Example:
 ```
 
 Using this recipe, a diamond with the custom data {magic:true} can be crafted into a diamond block. This feature can be disabled in the mod's settings. Data packs with component checks will still be loaded if the feature is disabled, but the component check will be skipped.
+
+# Break Block Triggers
+
+This mod adds a break block trigger for both advancements and enchantments.
+
+**Advancement Example**:
+
+``` json
+{
+  "criteria": {
+    "trigger": {
+      "trigger": "data-pack-extensions:break_block",
+      "conditions": {
+        "block": {
+          "blocks": "diamond_block"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}
+```
+
+This advancement would grant a player 100 experience the first time they break a diamond block.
+
+**Enchantment Example**:
+
+``` json
+{
+  "description": "Diamond Ping",
+  "supported_items": "#minecraft:pickaxes",
+  "weight": 1,
+  "max_level": 1,
+  "min_cost": {
+    "base": 0,
+    "per_level_above_first": 0
+  },
+  "max_cost": {
+    "base": 0,
+    "per_level_above_first": 0
+  },
+  "anvil_cost": 0,
+  "slots": [
+    "mainhand"
+  ],
+  "effects": {
+    "data-pack-extensions:break_block": [
+      {
+        "requirements": {
+          "type": "match_block",
+          "blocks": "diamond_block"
+        },
+        "effect": {
+          "type": "play_sound",
+          "sound": "entity.player.levelup",
+          "volume": 1,
+          "pitch": 1
+        }
+      }
+    ]
+  }
+}
+```
+
+This enchantment plays the level up sound when you break a diamond block with a pickaxe that has this enchantment.

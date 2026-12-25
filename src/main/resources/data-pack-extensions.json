@@ -9,11 +9,12 @@
 		"requireAnnotations": true
 	},
 	"mixins": [
-		"WorldOptionsMixin",
-		"OptionsScreenMixin",
-		"MultiPackResourceManagerMixin",
-		"PackSelectionModelMixin",
+		"screen/WorldOptionsMixin",
+		"screen/OptionsScreenMixin",
+		"pack/MultiPackResourceManagerMixin",
+		"pack/PackSelectionModelMixin",
 		"EntityDataAccessorMixin",
-		"IngredientMixin"
+		"IngredientMixin",
+		"break_block/FileToIdConverterMixin"
 	]
 }

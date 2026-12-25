@@ -1,4 +1,4 @@
-package frostbyteforge.datapackextensions;
+package frostbyteforge.datapackextensions.selection_screen;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;

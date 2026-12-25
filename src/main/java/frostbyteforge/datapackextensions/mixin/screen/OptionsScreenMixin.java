@@ -1,8 +1,8 @@
-package frostbyteforge.datapackextensions.mixin;
+package frostbyteforge.datapackextensions.mixin.screen;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import frostbyteforge.datapackextensions.GlobalDataPacksScreen;
+import frostbyteforge.datapackextensions.selection_screen.GlobalDataPacksScreen;
 import net.minecraft.client.Options;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;

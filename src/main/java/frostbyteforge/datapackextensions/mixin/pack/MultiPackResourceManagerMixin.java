@@ -1,6 +1,6 @@
-package frostbyteforge.datapackextensions.mixin;
+package frostbyteforge.datapackextensions.mixin.pack;
 
-import frostbyteforge.datapackextensions.GlobalDataPacksScreen;
+import frostbyteforge.datapackextensions.selection_screen.GlobalDataPacksScreen;
 import net.minecraft.server.packs.PackResources;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;

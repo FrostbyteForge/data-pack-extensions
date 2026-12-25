@@ -1,8 +1,9 @@
-package frostbyteforge.datapackextensions;
+package frostbyteforge.datapackextensions.selection_screen;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
+import frostbyteforge.datapackextensions.DataPackExtensions;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.packs.PackSelectionScreen;

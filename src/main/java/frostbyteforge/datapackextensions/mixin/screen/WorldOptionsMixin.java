@@ -1,7 +1,7 @@
-package frostbyteforge.datapackextensions.mixin;
+package frostbyteforge.datapackextensions.mixin.screen;
 
 import com.llamalad7.mixinextras.sugar.Local;
-import frostbyteforge.datapackextensions.DataPackSelectionScreen;
+import frostbyteforge.datapackextensions.selection_screen.DataPackSelectionScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.layouts.GridLayout;

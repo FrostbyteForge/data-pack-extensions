@@ -38,6 +38,24 @@ public class ConfigScreen {
                 .build()
         );
 
+        generalCategory.addEntry(configBuilder.entryBuilder().startBooleanToggle(
+                                Component.literal("Break Block Enchantments"),
+                                ModConfig.breakBlockEnchantment
+                        ).setDefaultValue(true)
+                        .setTooltip(Component.literal("Determines whether or not custom enchantments can trigger when a block is broken"))
+                        .setSaveConsumer(newValue -> ModConfig.breakBlockEnchantment = newValue)
+                        .build()
+        );
+
+        generalCategory.addEntry(configBuilder.entryBuilder().startBooleanToggle(
+                                Component.literal("Break Block Advancements"),
+                                ModConfig.breakBlockAdvancement
+                        ).setDefaultValue(true)
+                        .setTooltip(Component.literal("Determines whether or not custom advancements can trigger when a block is broken"))
+                        .setSaveConsumer(newValue -> ModConfig.breakBlockAdvancement = newValue)
+                        .build()
+        );
+
         configBuilder.setSavingRunnable(() -> {
             ModConfig.saveModConfig();
 

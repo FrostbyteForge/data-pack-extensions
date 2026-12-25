@@ -14,11 +14,12 @@ import java.nio.file.Path;
 
 public class ModConfig {
     private static transient final Gson GSON = new GsonBuilder().setPrettyPrinting().excludeFieldsWithModifiers(Modifier.TRANSIENT).create();
-
     private static transient final Path CONFIG_PATH = FabricLoader.getInstance().getConfigDir().resolve(DataPackExtensions.MOD_ID + ".json");
 
     public static boolean canModifyPlayerData = true;
     public static boolean recipeInputsUseComponents = true;
+    public static boolean breakBlockEnchantment = true;
+    public static boolean breakBlockAdvancement = true;
 
     public static void loadModConfig() {
         if (Files.exists(CONFIG_PATH)) {
