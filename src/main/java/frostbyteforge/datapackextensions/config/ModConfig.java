@@ -21,6 +21,7 @@ public class ModConfig {
     public static boolean breakBlockEnchantment = true;
     public static boolean breakBlockAdvancement = true;
     public static boolean bypassExperimentalFeaturesWarnings = true;
+    public static boolean customItemsEnabled = true;
 
     public static void loadModConfig() {
         if (Files.exists(CONFIG_PATH)) {

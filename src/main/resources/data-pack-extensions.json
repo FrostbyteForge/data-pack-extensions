@@ -13,7 +13,7 @@
 		"screen/OptionsScreenMixin",
 		"pack/MultiPackResourceManagerMixin",
 		"pack/PackSelectionModelMixin",
-		"EntityDataAccessorMixin",
+		"accessor/EntityDataAccessorMixin",,
 		"IngredientMixin",
 		"FileToIdConverterMixin",
 		"experimental/PrimaryLevelDataMixin",

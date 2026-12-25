@@ -65,6 +65,15 @@ public class ConfigScreen {
                         .build()
         );
 
+        generalCategory.addEntry(configBuilder.entryBuilder().startBooleanToggle(
+                                Component.literal("Custom Items"),
+                                ModConfig.customItemsEnabled
+                        ).setDefaultValue(true)
+                        .setTooltip(Component.literal("Determines whether or not data packs can register custom items to the creative inventory"))
+                        .setSaveConsumer(newValue -> ModConfig.customItemsEnabled = newValue)
+                        .build()
+        );
+
         configBuilder.setSavingRunnable(() -> {
             ModConfig.saveModConfig();
 

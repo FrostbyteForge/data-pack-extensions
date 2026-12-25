@@ -22,7 +22,9 @@ This mod includes a built-in function to check if it's installed to prevent issu
 
 # Recipes With Component Checks On Inputs
 
-Using this mod, custom recipes can check for components on the inputs. Example:
+Using this mod, custom recipes can check for components on the inputs.
+
+**Recipe With Component Check Example:**
 
 ``` json
 {
@@ -116,3 +118,24 @@ This enchantment plays the level up sound when you break a diamond block with a 
 # Experimental Features Bypass
 
 This mod bypasses the warning about using experimental features when joining a world. This feature can be disabled in the mod's settings.
+
+# Custom Items
+
+This mod lets you add custom items to the creative inventory. Custom items can be created through json files in the folder "items" under your namespace. This feature can be disabled in the mod's settings.
+
+**Custom Item Example:**
+
+``` json
+{
+  "base": "apple",
+  "components": {
+    "item_name": "Edible Stick",
+    "item_model": "stick"
+  },
+  "creative_categories": [
+    "food_and_drinks"
+  ]
+}
+```
+
+This item would add an apple that looks like a stick to the food and drinks creative tab.
