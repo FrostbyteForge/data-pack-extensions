@@ -9,14 +9,16 @@
 		"requireAnnotations": true
 	},
 	"mixins": [
+		"accessor/EntityDataAccessorMixin",
+		"IngredientMixin",
+		"FileToIdConverterMixin",
+		"experimental/PrimaryLevelDataMixin"
+	],
+	"client": [
 		"screen/WorldOptionsMixin",
 		"screen/OptionsScreenMixin",
 		"pack/MultiPackResourceManagerMixin",
 		"pack/PackSelectionModelMixin",
-		"accessor/EntityDataAccessorMixin",,
-		"IngredientMixin",
-		"FileToIdConverterMixin",
-		"experimental/PrimaryLevelDataMixin",
 		"experimental/WorldOpenFlowsMixin"
 	]
 }

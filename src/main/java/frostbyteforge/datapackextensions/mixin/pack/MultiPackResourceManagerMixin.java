@@ -17,7 +17,8 @@ public abstract class MultiPackResourceManagerMixin {
     @ModifyVariable(
             method = "<init>",
             at = @At("HEAD"),
-            argsOnly = true
+            argsOnly = true,
+            name = "packs"
     )
     private static List<PackResources> injectGlobalDataPacks(List<PackResources> packs, PackType type) {
         List<PackResources> selectedPacks = new ArrayList<>(packs);

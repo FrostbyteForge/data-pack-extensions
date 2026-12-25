@@ -3,6 +3,7 @@ package frostbyteforge.datapackextensions.item;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import frostbyteforge.datapackextensions.config.ModConfig;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.HolderLookup;
@@ -29,39 +30,27 @@ public class DataPackItems extends SimpleJsonResourceReloadListener<DataPackItem
 
     public DataPackItems() {
         super(DataPackItem.CODEC, FileToIdConverter.json("item"));
+    }
 
-        BuiltInRegistries.CREATIVE_MODE_TAB.registryKeySet().forEach(creativeModeTab -> {
-            CreativeModeTabEvents.modifyOutputEvent(creativeModeTab).register(output -> {
-                dataPackItems.forEach(item -> {
-                    Item baseItem = BuiltInRegistries.ITEM.getValue(Identifier.parse(item.base));
-                    if (baseItem != Items.AIR && item.creative_categories.contains(creativeModeTab.identifier().getPath())) {
-                        ItemStack stack = new ItemStack(baseItem);
-                        stack.applyComponents(item.components);
-                        output.accept(stack);
-                    }
-                });
-            });
-        });
+    public static void reloadCreativeTabs(Minecraft client) {
+        if (client.level != null && client.player != null) {
+            FeatureFlagSet enabledFeatures = client.player.connection.enabledFeatures();
+            boolean hasPermissions = client.player.canUseGameMasterBlocks();
+            HolderLookup.Provider registries = client.level.registryAccess();
+
+            CreativeModeTabs.tryRebuildTabContents(enabledFeatures, !hasPermissions, registries);
+            CreativeModeTabs.tryRebuildTabContents(enabledFeatures, hasPermissions, registries);
+        }
     }
 
     @Override
     protected void apply(@NonNull Map<Identifier, DataPackItem> preparations, @NonNull ResourceManager manager, @NonNull ProfilerFiller profiler) {
         dataPackItems.clear();
 
+        System.out.println("1");
+
         if (ModConfig.customItemsEnabled) {
             dataPackItems.addAll(preparations.values());
-        }
-    }
-
-    public static void reloadCreativeTabs() {
-        Minecraft client = Minecraft.getInstance();
-        if (client.level != null && client.player != null) {
-            FeatureFlagSet enabledFeatures = client.player.connection.enabledFeatures();
-            boolean hasPermissions = client.player.canUseGameMasterBlocks();
-            HolderLookup.Provider registries = client.level.registryAccess();
-
-            CreativeModeTabs.tryRebuildTabContents(FeatureFlagSet.of(), hasPermissions, registries);
-            CreativeModeTabs.tryRebuildTabContents(enabledFeatures, hasPermissions, registries);
         }
     }
 

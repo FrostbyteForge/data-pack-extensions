@@ -18,6 +18,9 @@
 		"main": [
 			"frostbyteforge.datapackextensions.DataPackExtensions"
 		],
+		"client": [
+			"frostbyteforge.datapackextensions.DataPackExtensionsClient"
+		],
 		"modmenu": [
 			"frostbyteforge.datapackextensions.config.ModMenuImplementation"
 		]
