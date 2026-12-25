@@ -5,6 +5,7 @@ import frostbyteforge.datapackextensions.break_block.BreakBlockAdvancementCriter
 import frostbyteforge.datapackextensions.break_block.BreakBlockEnchantmentCriteria;
 import frostbyteforge.datapackextensions.config.ModConfig;
 import frostbyteforge.datapackextensions.selection_screen.DataPackSelectionScreen;
+import frostbyteforge.datapackextensions.selection_screen.GlobalDataPacksScreen;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
@@ -60,6 +61,7 @@ public class DataPackExtensions implements ModInitializer {
 
         try {
             Files.createDirectories(GLOBAL_DATA_PACKS_DIRECTORY);
+            GlobalDataPacksScreen.setEnabledPacks();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

@@ -42,11 +42,7 @@ public class GlobalDataPacksScreen extends PackSelectionScreen {
                 new Consumer<PackRepository>() {
                     @Override
                     public void accept(PackRepository packRepository) {
-                        try {
-                            Files.writeString(ENABLED_PACKS_PATH, GSON.toJson(packRepository.getSelectedIds()));
-                        } catch (IOException e) {
-                            throw new RuntimeException(e);
-                        }
+                        setEnabledPacks();
 
                         if (DataPackExtensions.server != null) {
                             DataPackExtensions.server.reloadResources(DataPackExtensions.server.getPackRepository().getSelectedIds());
@@ -58,6 +54,14 @@ public class GlobalDataPacksScreen extends PackSelectionScreen {
                 DataPackExtensions.GLOBAL_DATA_PACKS_DIRECTORY,
                 Component.literal("Select Data Packs")
         );
+    }
+
+    public static void setEnabledPacks() {
+        try {
+            Files.writeString(ENABLED_PACKS_PATH, GSON.toJson(packRepository.getSelectedIds()));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public static List<String> getEnabledPacks() {
