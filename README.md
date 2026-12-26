@@ -172,3 +172,7 @@ This mod lets you bypass the permission level check, as well as the warnings for
 ```
 
 This dialog lets the user input a block, and when the action is triggered, the block at the player's location will be set to their input block.
+
+# Function Permission Level Override
+
+This mod lets you set the permission level for data pack functions in singleplayer. The permission level can be set in the mod's settings.

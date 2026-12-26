@@ -74,6 +74,30 @@ public class ConfigScreen {
                         .build()
         );
 
+        Integer[] functionPermissionLevels = new Integer[] {
+                1,
+                2,
+                3,
+                4
+        };
+
+        generalCategory.addEntry(configBuilder.entryBuilder().startSelector(
+                Component.literal("Function Permission Level"),
+                functionPermissionLevels,
+                ModConfig.functionPermissionLevel
+                ).setDefaultValue(2)
+                        .setNameProvider(integer -> switch (integer) {
+                            case 1 -> Component.literal("Moderator");
+                            case 3 -> Component.literal("Admin");
+                            case 4 -> Component.literal("Owner");
+                            default -> Component.literal("Gamemaster");
+                        })
+                .setTooltip(Component.literal("The permission level of data pack functions"))
+                .setSaveConsumer(newValue -> ModConfig.functionPermissionLevel = newValue)
+                .build()
+        );
+
+
         configBuilder.setSavingRunnable(() -> {
             ModConfig.saveModConfig();
 

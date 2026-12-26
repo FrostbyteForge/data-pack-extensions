@@ -21,6 +21,7 @@
 		"pack/MultiPackResourceManagerMixin",
 		"pack/PackSelectionModelMixin",
 		"experimental/WorldOpenFlowsMixin",
-		"run_command/ScreenMixin"
+		"run_command/ScreenMixin",
+		"InitConfigMixin"
 	]
 }

@@ -22,6 +22,7 @@ public class ModConfig {
     public static boolean breakBlockAdvancement = true;
     public static boolean bypassExperimentalFeaturesWarnings = true;
     public static boolean customItemsEnabled = true;
+    public static int functionPermissionLevel = 2;
 
     public static void loadModConfig() {
         if (Files.exists(CONFIG_PATH)) {
