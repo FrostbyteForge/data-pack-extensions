@@ -41,11 +41,9 @@ public class DataPackExtensions implements ModInitializer {
 
         ServerLifecycleEvents.SERVER_STARTED.register(minecraftServer -> server = minecraftServer);
         ServerLifecycleEvents.SERVER_STOPPING.register(minecraftServer -> server = null);
-        ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register((player, joined) -> {
-            ServerPlayNetworking.send(player, new SyncDataPackItemsPayload(List.copyOf(DataPackItems.dataPackItems)));
-
-            System.out.println("2");
-        });
+        ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register((player, joined) ->
+            ServerPlayNetworking.send(player, new SyncDataPackItemsPayload(List.copyOf(DataPackItems.dataPackItems)))
+        );
 
         ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(
                 id("data_pack_items"),

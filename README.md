@@ -139,3 +139,35 @@ This mod lets you add custom items to the creative inventory. Custom items can b
 ```
 
 This item would add an apple that looks like a stick to the food and drinks creative tab.
+
+# Click Event Permission Level Bypass
+
+This mod lets you bypass the permission level check, as well as the warnings for the run_command click event using the custom event `data-pack-extensions:run_command`
+
+**Dialog Click Event Permission Level Bypass Example:**
+
+``` json
+{
+  "type": "notice",
+  "title": "Title",
+  "inputs": [
+    {
+      "type": "text",
+      "key": "input",
+      "label": "Print to chat"
+    }
+  ],
+  "action": {
+    "label": "OK",
+    "action": {
+      "type": "dynamic/custom",
+      "id": "data-pack-extensions:run_command",
+      "additions": {
+        "command": "setblock ~ ~ ~ $(input)"
+      }
+    }
+  }
+}
+```
+
+This dialog lets the user input a block, and when the action is triggered, the block at the player's location will be set to their input block.

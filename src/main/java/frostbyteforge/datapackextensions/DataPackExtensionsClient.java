@@ -94,15 +94,13 @@ public class DataPackExtensionsClient implements ClientModInitializer {
             });
         });
 
-        ClientPlayNetworking.registerGlobalReceiver(SyncDataPackItemsPayload.TYPE, (payload, context) -> {
-            System.out.println("3");
-
+        ClientPlayNetworking.registerGlobalReceiver(SyncDataPackItemsPayload.TYPE, (payload, context) ->
             context.client().execute(() -> {
                 DataPackItems.dataPackItems.clear();
                 DataPackItems.dataPackItems.addAll(payload.dataPackItems());
                 reloadCreativeTabs(context.client());
-            });
-        });
+            })
+        );
     }
 
     private static void reloadCreativeTabs(Minecraft client) {

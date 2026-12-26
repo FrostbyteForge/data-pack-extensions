@@ -12,13 +12,15 @@
 		"accessor/EntityDataAccessorMixin",
 		"IngredientMixin",
 		"FileToIdConverterMixin",
-		"experimental/PrimaryLevelDataMixin"
+		"experimental/PrimaryLevelDataMixin",
+		"run_command/ServerCommonPacketListenerImplMixin"
 	],
 	"client": [
 		"screen/WorldOptionsMixin",
 		"screen/OptionsScreenMixin",
 		"pack/MultiPackResourceManagerMixin",
 		"pack/PackSelectionModelMixin",
-		"experimental/WorldOpenFlowsMixin"
+		"experimental/WorldOpenFlowsMixin",
+		"run_command/ScreenMixin"
 	]
 }
