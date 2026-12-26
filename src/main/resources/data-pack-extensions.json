@@ -22,6 +22,7 @@
 		"pack/PackSelectionModelMixin",
 		"experimental/WorldOpenFlowsMixin",
 		"run_command/ScreenMixin",
-		"InitConfigMixin"
+		"permissions/InitConfigMixin",
+		"permissions/IntegratedServerMixin"
 	]
 }

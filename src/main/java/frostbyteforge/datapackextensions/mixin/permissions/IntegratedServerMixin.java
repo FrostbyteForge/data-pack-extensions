@@ -1,17 +1,17 @@
-package frostbyteforge.datapackextensions.mixin;
+package frostbyteforge.datapackextensions.mixin.permissions;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import frostbyteforge.datapackextensions.config.ModConfig;
-import net.minecraft.server.WorldLoader;
+import net.minecraft.client.server.IntegratedServer;
 import net.minecraft.server.permissions.LevelBasedPermissionSet;
 import net.minecraft.server.permissions.PermissionSet;
 import org.spongepowered.asm.mixin.Mixin;
 
-@Mixin(WorldLoader.InitConfig.class)
-public class InitConfigMixin {
+@Mixin(IntegratedServer.class)
+public class IntegratedServerMixin {
     @WrapMethod(
-            method = "functionCompilationPermissions"
+            method = "getFunctionCompilationPermissions()Lnet/minecraft/server/permissions/PermissionSet;"
     )
     PermissionSet setFunctionCompilationPermissions(Operation<PermissionSet> original) {
         return switch (ModConfig.functionPermissionLevel) {
