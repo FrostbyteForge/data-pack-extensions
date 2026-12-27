@@ -162,7 +162,7 @@ This mod lets you bypass the permission level check, as well as the warnings for
     "label": "OK",
     "action": {
       "type": "dynamic/custom",
-      "id": "data-pack-extensions:run_command",
+      "id": "datapackextensions:run_command",
       "additions": {
         "command": "setblock ~ ~ ~ $(input)"
       }
@@ -171,7 +171,7 @@ This mod lets you bypass the permission level check, as well as the warnings for
 }
 ```
 
-This dialog lets the user input a block, and when the action is triggered, the block at the player's location will be set to their input block.
+This dialog lets the user input a block, and when the action is triggered, the block at the player's location will be set to their input block. This feature can be disabled in the mod's settings. Enabling it on a public server is EXTREMELY dangerous. Clients may be able to send command packets to the server.
 
 # Function Permission Level Override
 

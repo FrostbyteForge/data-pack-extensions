@@ -2,15 +2,15 @@ package frostbyteforge.datapackextensions.mixin.run_command;
 
 import com.mojang.authlib.GameProfile;
 import frostbyteforge.datapackextensions.DataPackExtensions;
+import frostbyteforge.datapackextensions.config.ModConfig;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.common.ServerboundCustomClickActionPacket;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerCommonPacketListenerImpl;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Final;
@@ -38,14 +38,13 @@ public abstract class ServerCommonPacketListenerImplMixin {
 
     @Inject(
             method = "handleCustomClickAction",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/network/protocol/PacketUtils;ensureRunningOnSameThread(Lnet/minecraft/network/protocol/Packet;Lnet/minecraft/network/PacketListener;Lnet/minecraft/network/PacketProcessor;)V",
-                    shift = At.Shift.AFTER
-            )
+            at = @At("HEAD"),
+            cancellable = true
     )
     void runCommand(ServerboundCustomClickActionPacket packet, CallbackInfo ci) {
-        if (packet.id().equals(DataPackExtensions.id("run_command"))) {
+        if (packet.id().equals(Identifier.parse("datapackextensions:run_command")) && ModConfig.bypassClickEventPermissionLevel) {
+            ci.cancel();
+
             packet.payload().ifPresent(tag -> {
                 if (tag instanceof CompoundTag compound && compound.contains("command")) {
                     String command = compound.getString("command").orElse("");
@@ -63,7 +62,7 @@ public abstract class ServerCommonPacketListenerImplMixin {
                         command = command.replace("$(" + key + ")", input.asString().orElse(""));
                     }
 
-                    final String finalCommand = command;
+                    final String finalCommand = command.startsWith("/") ? command : "/" + command;;
 
                     server.execute(() -> {
                         Player player = server.getPlayerList().getPlayer(playerProfile().id());
