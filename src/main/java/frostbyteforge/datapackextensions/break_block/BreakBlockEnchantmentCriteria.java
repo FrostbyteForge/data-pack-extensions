@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
@@ -61,7 +62,7 @@ public class BreakBlockEnchantmentCriteria {
 
     public static final DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>> BREAK_BLOCK = Registry.register(
             BuiltInRegistries.ENCHANTMENT_EFFECT_COMPONENT_TYPE,
-            DataPackExtensions.id("break_block"),
+            Identifier.parse("datapackextensions:break_block"),
             DataComponentType.<List<ConditionalEffect<EnchantmentEntityEffect>>>builder()
                     .persistent(ConditionalEffect.codec(EnchantmentEntityEffect.CODEC).listOf())
                     .build()
