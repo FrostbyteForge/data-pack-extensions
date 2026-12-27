@@ -1,16 +1,23 @@
 package frostbyteforge.datapackextensions.mixin.run_command;
 
 import com.mojang.authlib.GameProfile;
-import frostbyteforge.datapackextensions.DataPackExtensions;
 import frostbyteforge.datapackextensions.config.ModConfig;
+import frostbyteforge.datapackextensions.run_command.RunCommandPayload;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.Connection;
+import net.minecraft.network.chat.ClickEvent;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
+import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.network.protocol.common.ServerboundCustomClickActionPacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerCommonPacketListenerImpl;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Final;
@@ -42,7 +49,7 @@ public abstract class ServerCommonPacketListenerImplMixin {
             cancellable = true
     )
     void runCommand(ServerboundCustomClickActionPacket packet, CallbackInfo ci) {
-        if (packet.id().equals(Identifier.parse("datapackextensions:run_command")) && ModConfig.bypassClickEventPermissionLevel) {
+        if (packet.id().equals(Identifier.parse("datapackextensions:run_command"))) {
             ci.cancel();
 
             packet.payload().ifPresent(tag -> {
@@ -62,10 +69,16 @@ public abstract class ServerCommonPacketListenerImplMixin {
                         command = command.replace("$(" + key + ")", input.asString().orElse(""));
                     }
 
-                    final String finalCommand = command.startsWith("/") ? command : "/" + command;;
+                    final String finalCommand = command;
 
                     server.execute(() -> {
-                        Player player = server.getPlayerList().getPlayer(playerProfile().id());
+                        ServerPlayer player = server.getPlayerList().getPlayer(playerProfile().id());
+
+                        if (!ModConfig.bypassClickEventPermissionLevel) {
+                            player.connection.send(new ClientboundCustomPayloadPacket(new RunCommandPayload(finalCommand)));
+
+                            return;
+                        }
 
                         CommandSourceStack elevatedPermissions = server.createCommandSourceStack();
                         assert elevatedPermissions != null;

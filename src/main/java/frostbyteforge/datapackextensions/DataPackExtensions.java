@@ -5,6 +5,7 @@ import frostbyteforge.datapackextensions.break_block.BreakBlockEnchantmentCriter
 import frostbyteforge.datapackextensions.config.ModConfig;
 import frostbyteforge.datapackextensions.item.DataPackItems;
 import frostbyteforge.datapackextensions.item.SyncDataPackItemsPayload;
+import frostbyteforge.datapackextensions.run_command.RunCommandPayload;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
@@ -37,6 +38,11 @@ public class DataPackExtensions implements ModInitializer {
         PayloadTypeRegistry.clientboundPlay().register(
                 SyncDataPackItemsPayload.TYPE,
                 SyncDataPackItemsPayload.CODEC
+        );
+
+        PayloadTypeRegistry.clientboundPlay().register(
+                RunCommandPayload.TYPE,
+                RunCommandPayload.CODEC
         );
 
         ServerLifecycleEvents.SERVER_STARTED.register(minecraftServer -> server = minecraftServer);

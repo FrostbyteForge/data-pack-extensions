@@ -3,6 +3,7 @@ package frostbyteforge.datapackextensions;
 import com.mojang.blaze3d.platform.InputConstants;
 import frostbyteforge.datapackextensions.item.DataPackItems;
 import frostbyteforge.datapackextensions.item.SyncDataPackItemsPayload;
+import frostbyteforge.datapackextensions.run_command.RunCommandPayload;
 import frostbyteforge.datapackextensions.selection_screen.DataPackSelectionScreen;
 import frostbyteforge.datapackextensions.selection_screen.GlobalDataPacksScreen;
 import net.fabricmc.api.ClientModInitializer;
@@ -12,8 +13,11 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.ClickEvent;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.flag.FeatureFlagSet;
@@ -38,6 +42,19 @@ public class DataPackExtensionsClient implements ClientModInitializer {
         registerKeybinds();
 
         registerDataPackItems();
+
+        ClientPlayNetworking.registerGlobalReceiver(
+                RunCommandPayload.TYPE,
+                (payload, context) -> context.client().execute(() -> {
+                    ClickEvent clickEvent = new ClickEvent.RunCommand(payload.command());
+
+                    new Screen(Component.empty()) {
+                        void run() {
+                            defaultHandleGameClickEvent(new ClickEvent.RunCommand(payload.command()), Minecraft.getInstance(), null);
+                        }
+                    }.run();
+                })
+        );
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (keyMappings.get("OpenDataPacks").consumeClick() && DataPackExtensions.server != null) {

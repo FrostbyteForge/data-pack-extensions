@@ -171,7 +171,7 @@ This mod lets you bypass the permission level check, as well as the warnings for
 }
 ```
 
-This dialog lets the user input a block, and when the action is triggered, the block at the player's location will be set to their input block. This feature can be disabled in the mod's settings. Enabling it on a public server is EXTREMELY dangerous. Clients may be able to send command packets to the server.
+This dialog lets the user input a block, and when the action is triggered, the block at the player's location will be set to their input block. This feature can be disabled in the mod's settings. Enabling it on a public server is EXTREMELY dangerous. Clients may be able to send command packets to the server. If the feature is disabled, the custom `run_command` will work like the vanilla one.
 
 # Function Permission Level Override
 

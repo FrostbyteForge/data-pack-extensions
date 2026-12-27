@@ -21,7 +21,6 @@
 		"pack/MultiPackResourceManagerMixin",
 		"pack/PackSelectionModelMixin",
 		"experimental/WorldOpenFlowsMixin",
-		"run_command/ScreenMixin",
 		"permissions/InitConfigMixin",
 		"permissions/IntegratedServerMixin"
 	]
