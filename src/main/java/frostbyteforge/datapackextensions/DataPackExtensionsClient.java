@@ -1,6 +1,7 @@
 package frostbyteforge.datapackextensions;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import frostbyteforge.datapackextensions.item.DataPackItemGroups;
 import frostbyteforge.datapackextensions.item.DataPackItems;
 import frostbyteforge.datapackextensions.item.SyncDataPackItemsPayload;
 import frostbyteforge.datapackextensions.run_command.RunCommandPayload;
@@ -27,10 +28,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 import java.nio.file.Files;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.TreeMap;
+import java.util.*;
 
 public class DataPackExtensionsClient implements ClientModInitializer {
     private static final KeyMapping.Category KEYMAPPING_CATEGORY = KeyMapping.Category.register(DataPackExtensions.id("data-pack-extensions"));
@@ -100,28 +98,41 @@ public class DataPackExtensionsClient implements ClientModInitializer {
     }
 
     private static void registerDataPackItems() {
+        ClientPlayNetworking.registerGlobalReceiver(SyncDataPackItemsPayload.TYPE, (payload, context) ->
+                context.client().execute(() -> {
+                    DataPackItems.dataPackItems.clear();
+                    DataPackItems.dataPackItems.putAll(payload.dataPackItems());
+
+                    DataPackItemGroups.dataPackItemGroups.clear();
+                    DataPackItemGroups.dataPackItemGroups.addAll(payload.dataPackItemGroups());
+
+                    reloadCreativeTabs(context.client());
+                })
+        );
+
         BuiltInRegistries.CREATIVE_MODE_TAB.registryKeySet().forEach(creativeModeTab -> {
             CreativeModeTabEvents.modifyOutputEvent(creativeModeTab).register(output -> {
-                DataPackItems.dataPackItems.stream().sorted(
-                        Comparator.comparingInt(item -> item.weight().orElse(DataPackItems.dataPackItems.size()))
-                ).forEach(item -> {
-                    Item baseItem = BuiltInRegistries.ITEM.getValue(Identifier.parse(item.base()));
-                    if (baseItem != Items.AIR && item.creative_categories().contains(creativeModeTab.identifier().getPath())) {
-                        ItemStack stack = new ItemStack(baseItem);
-                        stack.applyComponents(item.components());
-                        output.accept(stack);
+                DataPackItemGroups.dataPackItemGroups.stream().sorted(
+                        Comparator.comparingInt(itemGroup -> itemGroup.weight().orElse(DataPackItemGroups.dataPackItemGroups.size()))
+                ).forEach(itemGroup -> {
+                    if (itemGroup.creative_categories().contains(creativeModeTab.identifier().getPath())) {
+                        List<DataPackItems.DataPackItem> dataPackItems = new ArrayList<>();
+
+                        itemGroup.items().forEach(identifier ->
+                                dataPackItems.add(DataPackItems.dataPackItems.get(identifier))
+                        );
+
+                        dataPackItems.stream().sorted(Comparator.comparingInt(item -> item.weight().orElse(DataPackItems.dataPackItems.size()))
+                        ).forEach(dataPackItem -> {
+                            ItemStack itemStack = new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(dataPackItem.base())));
+                            itemStack.applyComponents(dataPackItem.components());
+
+                            output.accept(itemStack);
+                        });
                     }
                 });
             });
         });
-
-        ClientPlayNetworking.registerGlobalReceiver(SyncDataPackItemsPayload.TYPE, (payload, context) ->
-            context.client().execute(() -> {
-                DataPackItems.dataPackItems.clear();
-                DataPackItems.dataPackItems.addAll(payload.dataPackItems());
-                reloadCreativeTabs(context.client());
-            })
-        );
     }
 
     private static void reloadCreativeTabs(Minecraft client) {

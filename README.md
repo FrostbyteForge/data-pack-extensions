@@ -121,7 +121,7 @@ This mod bypasses the warning about using experimental features when joining a w
 
 # Custom Items
 
-This mod lets you add custom items to the creative inventory. Custom items can be created through JSON files in the folder "items" under your namespace. This feature can be disabled in the mod's settings.
+This mod lets you add custom items to the creative inventory. Custom items can be created through JSON files in the folder "items" under your namespace. You also must create an item_group, that keeps your items grouped together.
 
 **Custom Item Example:**
 
@@ -132,10 +132,21 @@ This mod lets you add custom items to the creative inventory. Custom items can b
     "item_name": "Edible Stick",
     "item_model": "stick"
   },
+  "weight": 1
+}
+```
+
+**Item Group Example**
+
+``` json
+{
+  "weight": 2,
   "creative_categories": [
     "food_and_drinks"
   ],
-  "weight": 1
+  "items": [
+    "edible_items:edible_stick"
+  ]
 }
 ```
 

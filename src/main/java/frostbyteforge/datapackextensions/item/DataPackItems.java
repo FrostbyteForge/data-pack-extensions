@@ -28,7 +28,7 @@ import org.lwjgl.system.ffm.mapping.Mapping;
 import java.util.*;
 
 public class DataPackItems extends SimpleJsonResourceReloadListener<DataPackItems.DataPackItem> {
-    public static List<DataPackItem> dataPackItems = new ArrayList<>();
+    public static Map<Identifier, DataPackItem> dataPackItems = new HashMap<>();
 
     public DataPackItems() {
         super(DataPackItem.CODEC, FileToIdConverter.json("item"));
@@ -39,23 +39,19 @@ public class DataPackItems extends SimpleJsonResourceReloadListener<DataPackItem
         dataPackItems.clear();
 
         if (ModConfig.customItemsEnabled) {
-            dataPackItems.addAll(preparations.values());
+            dataPackItems.putAll(preparations);
         }
     }
 
     public record DataPackItem(
             String base,
             DataComponentPatch components,
-            List<String> creative_categories,
-            Optional<Integer> weight,
-            Optional<Either<String, Either<Integer, String>>> subcategory
+            Optional<Integer> weight
     ) {
         public static final Codec<DataPackItem> CODEC = RecordCodecBuilder.create(itemInstance -> itemInstance.group(
                 Codec.STRING.fieldOf("base").forGetter(DataPackItem::base),
                 DataComponentPatch.CODEC.optionalFieldOf("components", DataComponentPatch.EMPTY).forGetter(DataPackItem::components),
-                Codec.STRING.listOf().fieldOf("creative_categories").forGetter(DataPackItem::creative_categories),
-                Codec.INT.optionalFieldOf("weight").forGetter(DataPackItem::weight),
-                Codec.either(Codec.STRING, Codec.either(Codec.INT, Codec.STRING)).optionalFieldOf("subcategory").forGetter(DataPackItem::subcategory)
+                Codec.INT.optionalFieldOf("weight").forGetter(DataPackItem::weight)
         ).apply(itemInstance, DataPackItem::new));
     }
 }
