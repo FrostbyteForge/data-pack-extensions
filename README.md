@@ -141,9 +141,9 @@ This mod lets you add custom items to the creative inventory. Custom items can b
 
 This item would add an apple that looks like a stick to the food and drinks creative tab. Weight determines the order that the items are added. A lower weight means added earlier. The components and weight field are optional.
 
-# Click Event Permission Level Bypass
+# Click Event Run Command Bypass
 
-This mod lets you bypass the permission level check, as well as the warnings for the run_command click event using the custom event `data-pack-extensions:run_command`
+This mod lets you bypass the permission level check, as well as the warnings for the run_command click event using the custom event `datapackextensions:run_command`
 
 **Dialog Click Event Permission Level Bypass Example:**
 
@@ -171,7 +171,15 @@ This mod lets you bypass the permission level check, as well as the warnings for
 }
 ```
 
-This dialog lets the user input a block, and when the action is triggered, the block at the player's location will be set to their input block. This feature can be disabled in the mod's settings. Enabling it on a public server is EXTREMELY dangerous. Clients may be able to send command packets to the server. If the feature is disabled, the custom `run_command` will work like the vanilla one.
+This dialog lets the user input a block, and when the action is triggered, the block at the player's location will be set to their input block.
+
+This feature can be controlled in the mod's settings. There are 3 options:
+
+**NONE:** The vanilla `run_command` click event will be used.
+
+**SKIP_WARNING:** The warning screen will be skipped.
+
+**FULL:** The warning screen will be skipped, and the command will run at the function permission level. This setting is EXTREMELY dangerous, as clients may be able to send fake click event packets to the server. Only use this setting with people you trust.
 
 # Function Permission Level Override
 

@@ -21,9 +21,15 @@ public class ModConfig {
     public static boolean breakBlockEnchantment = true;
     public static boolean breakBlockAdvancement = true;
     public static boolean bypassExperimentalFeaturesWarnings = true;
-    public static boolean bypassClickEventPermissionLevel = true;
+    public static clickEventBypass clickEventBypassMode = clickEventBypass.SKIP_WARNING;
     public static boolean customItemsEnabled = true;
     public static int functionPermissionLevel = 2;
+
+    public enum clickEventBypass {
+        NONE,
+        SKIP_WARNING,
+        FULL
+    }
 
     public static void loadModConfig() {
         if (Files.exists(CONFIG_PATH)) {
@@ -32,9 +38,9 @@ public class ModConfig {
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
-        } else {
-            saveModConfig();
         }
+
+        saveModConfig();
     }
 
     public static void saveModConfig() {

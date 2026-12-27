@@ -74,7 +74,8 @@ public abstract class ServerCommonPacketListenerImplMixin {
                     server.execute(() -> {
                         ServerPlayer player = server.getPlayerList().getPlayer(playerProfile().id());
 
-                        if (!ModConfig.bypassClickEventPermissionLevel) {
+                        if (ModConfig.clickEventBypassMode == ModConfig.clickEventBypass.NONE) {
+                            assert player != null;
                             player.connection.send(new ClientboundCustomPayloadPacket(new RunCommandPayload(finalCommand)));
 
                             return;
@@ -88,8 +89,13 @@ public abstract class ServerCommonPacketListenerImplMixin {
                                 .withLevel((ServerLevel) player.level())
                                 .withPosition(player.position())
                                 .withRotation(player.getRotationVector())
-                                .withPermission(server.getFunctionCompilationPermissions())
                                 .withSuppressedOutput();
+
+                        if (ModConfig.clickEventBypassMode == ModConfig.clickEventBypass.FULL) {
+                            elevatedPermissions = elevatedPermissions.withPermission(server.getFunctionCompilationPermissions());
+                        } else {
+                            elevatedPermissions = elevatedPermissions.withPermission(player.permissions());
+                        }
 
                         server.getCommands().performPrefixedCommand(elevatedPermissions, finalCommand);
                     });

@@ -65,13 +65,14 @@ public class ConfigScreen {
                         .build()
         );
 
-        generalCategory.addEntry(configBuilder.entryBuilder().startBooleanToggle(
-                                Component.literal("Bypass Click Event Permission Level"),
-                                ModConfig.bypassClickEventPermissionLevel
-                        ).setDefaultValue(true)
-                        .setTooltip(Component.literal("Determines whether or not data packs can bypass the click event permission level check. This setting is EXTREMELY dangerous. Clients will be able to send commands to the server"))
-                        .setSaveConsumer(newValue -> ModConfig.bypassClickEventPermissionLevel = newValue)
-                        .build()
+        generalCategory.addEntry(configBuilder.entryBuilder().startEnumSelector(
+                Component.literal("Click Event Run Command Bypass"),
+                ModConfig.clickEventBypass.class,
+                ModConfig.clickEventBypassMode
+                ).setDefaultValue(ModConfig.clickEventBypass.SKIP_WARNING)
+                .setTooltip(Component.literal("The bypass method for run_command click events."))
+                .setSaveConsumer(newValue -> ModConfig.clickEventBypassMode = newValue)
+                .build()
         );
 
         generalCategory.addEntry(configBuilder.entryBuilder().startBooleanToggle(
