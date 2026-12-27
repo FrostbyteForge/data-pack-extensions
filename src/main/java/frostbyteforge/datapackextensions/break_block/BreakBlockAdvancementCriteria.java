@@ -12,6 +12,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -29,7 +30,7 @@ public class BreakBlockAdvancementCriteria extends SimpleCriterionTrigger<BreakB
     public static void init() {
         BreakBlockAdvancementCriteria BREAK_BLOCK = Registry.register(
                 BuiltInRegistries.TRIGGER_TYPES,
-                DataPackExtensions.id("break_block"),
+                Identifier.parse("datapackextensions:break_block"),
                 new BreakBlockAdvancementCriteria()
         );
 

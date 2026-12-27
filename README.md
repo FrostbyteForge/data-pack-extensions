@@ -18,7 +18,7 @@ This mod bypasses the player check when using /data, so you can modify player da
 
 # Mod Check
 
-This mod includes a built-in function to check if it's installed to prevent issues like your data pack trying to modify player data without the mod being installed. You can run the check with `execute if function data-pack-extensions:exists run (command)`
+This mod includes a built-in function to check if it's installed to prevent issues like your data pack trying to modify player data without the mod being installed. You can run the check with `execute if function datapackextensions:exists run (command)`
 
 # Recipes With Component Checks On Inputs
 
@@ -58,7 +58,7 @@ This mod adds a break block trigger for both advancements and enchantments.
 {
   "criteria": {
     "trigger": {
-      "trigger": "data-pack-extensions:break_block",
+      "trigger": "datapackextensions:break_block",
       "conditions": {
         "block": {
           "blocks": "diamond_block"
@@ -95,7 +95,7 @@ This advancement would grant a player 100 experience the first time they break a
     "mainhand"
   ],
   "effects": {
-    "data-pack-extensions:break_block": [
+    "datapackextensions:break_block": [
       {
         "requirements": {
           "type": "match_block",
@@ -150,7 +150,7 @@ This mod lets you add custom items to the creative inventory. Custom items can b
 }
 ```
 
-This item would add an apple that looks like a stick to the food and drinks creative tab. Weight determines the order that the items are added. A lower weight means added earlier. The components and weight field are optional.
+This item would add an apple that looks like a stick to the food and drinks creative tab. Weight determines the order that the items are added. A lower weight means added earlier. The components and weight field are optional. This feature can be disabled in the mod's settings.
 
 # Click Event Run Command Bypass
 
