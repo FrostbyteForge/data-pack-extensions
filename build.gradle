@@ -3,6 +3,10 @@ plugins {
 	id 'maven-publish'
 }
 
+loom {
+	accessWidenerPath = file("src/main/resources/data-pack-extensions.accesswidener")
+}
+
 repositories {
 	maven {
 		name = "Terraformers"

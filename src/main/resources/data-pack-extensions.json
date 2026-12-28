@@ -9,11 +9,12 @@
 		"requireAnnotations": true
 	},
 	"mixins": [
-		"accessor/EntityDataAccessorMixin",
-		"recipe/IngredientMixin",
-		"break_block/FileToIdConverterMixin",
+		"EntityDataAccessorMixin",
+		"IngredientMixin",
+		"FileToIdConverterMixin",
 		"experimental/PrimaryLevelDataMixin",
-		"run_command/ServerCommonPacketListenerImplMixin"
+		"ServerCommonPacketListenerImplMixin",
+		"ExecuteCommandMixin",
 	],
 	"client": [
 		"screen/WorldOptionsMixin",

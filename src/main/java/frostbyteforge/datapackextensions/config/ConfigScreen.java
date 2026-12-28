@@ -19,15 +19,7 @@ public class ConfigScreen {
                 .setParentScreen(parent);
 
         ConfigCategory generalCategory = configBuilder.getOrCreateCategory(Component.literal("General"));
-
-        generalCategory.addEntry(configBuilder.entryBuilder().startBooleanToggle(
-                Component.literal("Can Modify Player Data"),
-                ModConfig.canModifyPlayerData
-                ).setDefaultValue(true)
-                .setTooltip(Component.literal("Determines whether or not the /data command can modify player data."))
-                .setSaveConsumer(newValue -> ModConfig.canModifyPlayerData = newValue)
-                .build()
-        );
+        ConfigCategory bypassCategory = configBuilder.getOrCreateCategory(Component.literal("Bypasses"));
 
         generalCategory.addEntry(configBuilder.entryBuilder().startBooleanToggle(
                 Component.literal("Component Checks In Recipe Inputs"),
@@ -57,25 +49,6 @@ public class ConfigScreen {
         );
 
         generalCategory.addEntry(configBuilder.entryBuilder().startBooleanToggle(
-                                Component.literal("Bypass Experimental Features Warnings"),
-                                ModConfig.bypassExperimentalFeaturesWarnings
-                        ).setDefaultValue(true)
-                        .setTooltip(Component.literal("Determines whether or not the mod will bypass experimental features warnings"))
-                        .setSaveConsumer(newValue -> ModConfig.bypassExperimentalFeaturesWarnings = newValue)
-                        .build()
-        );
-
-        generalCategory.addEntry(configBuilder.entryBuilder().startEnumSelector(
-                Component.literal("Click Event Run Command Bypass"),
-                ModConfig.clickEventBypass.class,
-                ModConfig.clickEventBypassMode
-                ).setDefaultValue(ModConfig.clickEventBypass.SKIP_WARNING)
-                .setTooltip(Component.literal("The bypass method for run_command click events."))
-                .setSaveConsumer(newValue -> ModConfig.clickEventBypassMode = newValue)
-                .build()
-        );
-
-        generalCategory.addEntry(configBuilder.entryBuilder().startBooleanToggle(
                                 Component.literal("Custom Items Enabled"),
                                 ModConfig.customItemsEnabled
                         ).setDefaultValue(true)
@@ -93,6 +66,43 @@ public class ConfigScreen {
                         .build()
         );
 
+        generalCategory.addEntry(configBuilder.entryBuilder().startBooleanToggle(
+                                Component.literal("Execute With Arguments"),
+                                ModConfig.executeWithArguments
+                        ).setDefaultValue(true)
+                        .setTooltip(Component.literal("Determines whether or not the /execute if function can pass function arguments (Requires a game restart)"))
+                        .setSaveConsumer(newValue -> ModConfig.executeWithArguments = newValue)
+                        .build()
+        );
+
+        bypassCategory.addEntry(configBuilder.entryBuilder().startBooleanToggle(
+                                Component.literal("Can Modify Player Data"),
+                                ModConfig.canModifyPlayerData
+                        ).setDefaultValue(true)
+                        .setTooltip(Component.literal("Determines whether or not the /data command can modify player data."))
+                        .setSaveConsumer(newValue -> ModConfig.canModifyPlayerData = newValue)
+                        .build()
+        );
+
+        bypassCategory.addEntry(configBuilder.entryBuilder().startBooleanToggle(
+                                Component.literal("Bypass Experimental Features Warnings"),
+                                ModConfig.bypassExperimentalFeaturesWarnings
+                        ).setDefaultValue(true)
+                        .setTooltip(Component.literal("Determines whether or not the mod will bypass experimental features warnings"))
+                        .setSaveConsumer(newValue -> ModConfig.bypassExperimentalFeaturesWarnings = newValue)
+                        .build()
+        );
+
+        bypassCategory.addEntry(configBuilder.entryBuilder().startEnumSelector(
+                                Component.literal("Click Event Run Command Bypass"),
+                                ModConfig.clickEventBypass.class,
+                                ModConfig.clickEventBypassMode
+                        ).setDefaultValue(ModConfig.clickEventBypass.SKIP_WARNING)
+                        .setTooltip(Component.literal("The bypass method for run_command click events."))
+                        .setSaveConsumer(newValue -> ModConfig.clickEventBypassMode = newValue)
+                        .build()
+        );
+
         Integer[] functionPermissionLevels = new Integer[] {
                 1,
                 2,
@@ -100,7 +110,7 @@ public class ConfigScreen {
                 4
         };
 
-        generalCategory.addEntry(configBuilder.entryBuilder().startSelector(
+        bypassCategory.addEntry(configBuilder.entryBuilder().startSelector(
                 Component.literal("Function Permission Level"),
                 functionPermissionLevels,
                 ModConfig.functionPermissionLevel

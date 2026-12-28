@@ -1,8 +1,10 @@
-package frostbyteforge.datapackextensions.gui;
+package frostbyteforge.datapackextensions.command;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import frostbyteforge.datapackextensions.config.ModConfig;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.permission.v1.PermissionPredicates;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;

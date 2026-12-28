@@ -24,6 +24,7 @@ public class ModConfig {
     public static clickEventBypass clickEventBypassMode = clickEventBypass.SKIP_WARNING;
     public static boolean customItemsEnabled = true;
     public static boolean guiCommandEnabled = true;
+    public static boolean executeWithArguments = true;
     public static int functionPermissionLevel = 2;
 
     public enum clickEventBypass {

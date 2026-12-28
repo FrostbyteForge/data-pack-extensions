@@ -217,3 +217,11 @@ This command would close the gui of all players with a container open.
 # Function Permission Level Override
 
 This mod lets you set the permission level for data pack functions in singleplayer. The permission level can be set in the mod's settings.
+
+# Execute If Function With Arguments
+
+This mod lets you pass arguments into functions when using `/execute if function <function>` or `/execute unless function <function>` This feature can be disabled in the mod's settings, but it requires a game restart.
+
+You can do this with the `with_arguments` tag. You can then either pass the arguments directly: `{argument:value}` or give the path to some nbt data: `with entity @s {}` The `{}` grabs the root of the data, so our function can access any nbt value on the entity.
+
+I couldn't think of a good example for this one, but it's pretty self-explanatory.

@@ -3,7 +3,7 @@ package frostbyteforge.datapackextensions;
 import frostbyteforge.datapackextensions.break_block.BreakBlockAdvancementCriteria;
 import frostbyteforge.datapackextensions.break_block.BreakBlockEnchantmentCriteria;
 import frostbyteforge.datapackextensions.config.ModConfig;
-import frostbyteforge.datapackextensions.gui.GuiCommand;
+import frostbyteforge.datapackextensions.command.GuiCommand;
 import frostbyteforge.datapackextensions.item.DataPackItemGroups;
 import frostbyteforge.datapackextensions.item.DataPackItems;
 import frostbyteforge.datapackextensions.item.SyncDataPackItemsPayload;
@@ -26,14 +26,14 @@ import java.util.Map;
 
 public class DataPackExtensions implements ModInitializer {
     public static final String MOD_ID = "data-pack-extensions";
-
     public static final Path GLOBAL_DATA_PACKS_DIRECTORY = FabricLoader.getInstance().getGameDir().resolve("datapacks");
-
+    public static boolean executeWithArgs;
     public static MinecraftServer server;
 
     @Override
     public void onInitialize() {
         ModConfig.loadModConfig();
+        executeWithArgs = ModConfig.executeWithArguments;
 
         BreakBlockEnchantmentCriteria.init();
         BreakBlockAdvancementCriteria.init();
