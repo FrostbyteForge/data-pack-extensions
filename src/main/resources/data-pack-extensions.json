@@ -10,8 +10,8 @@
 	},
 	"mixins": [
 		"accessor/EntityDataAccessorMixin",
-		"IngredientMixin",
-		"FileToIdConverterMixin",
+		"recipe/IngredientMixin",
+		"break_block/FileToIdConverterMixin",
 		"experimental/PrimaryLevelDataMixin",
 		"run_command/ServerCommonPacketListenerImplMixin"
 	],

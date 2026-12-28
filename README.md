@@ -192,6 +192,28 @@ This feature can be controlled in the mod's settings. There are 3 options:
 
 **FULL:** The warning screen will be skipped, and the command will run at the function permission level. This setting is EXTREMELY dangerous, as clients may be able to send fake click event packets to the server. Only use this setting with people you trust.
 
+# /gui Command
+
+This mod adds a /gui command that allows you to open or close a block entity or an entity's gui for a player. This command only supports block entities and entities that extend the `MenuProvider` interface, so it may not support all entities and block entities with a gui. This feature can be disabled in the mod's settings, but it requires a game restart.
+
+**Open Block Entity Gui Example:**
+
+`/gui @a open block 0 0 0`
+
+This command would open the gui of a block entity at 0 0 0 for all players.
+
+**Open Entity Gui Example:**
+
+`/gui @a open entity @n[type=chest_minecart]`
+
+This command would open the gui of the nearest chest minecart to the source of the command for all players.
+
+**Close Gui Example:**
+
+`/gui @a close`
+
+This command would close the gui of all players with a container open.
+
 # Function Permission Level Override
 
 This mod lets you set the permission level for data pack functions in singleplayer. The permission level can be set in the mod's settings.

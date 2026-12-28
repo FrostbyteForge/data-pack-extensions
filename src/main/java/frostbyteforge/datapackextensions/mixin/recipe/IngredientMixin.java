@@ -1,4 +1,4 @@
-package frostbyteforge.datapackextensions.mixin;
+package frostbyteforge.datapackextensions.mixin.recipe;
 
 import com.mojang.datafixers.util.Either;
 import com.mojang.datafixers.util.Pair;

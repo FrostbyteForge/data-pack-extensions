@@ -76,11 +76,20 @@ public class ConfigScreen {
         );
 
         generalCategory.addEntry(configBuilder.entryBuilder().startBooleanToggle(
-                                Component.literal("Custom Items"),
+                                Component.literal("Custom Items Enabled"),
                                 ModConfig.customItemsEnabled
                         ).setDefaultValue(true)
                         .setTooltip(Component.literal("Determines whether or not data packs can register custom items to the creative inventory"))
                         .setSaveConsumer(newValue -> ModConfig.customItemsEnabled = newValue)
+                        .build()
+        );
+
+        generalCategory.addEntry(configBuilder.entryBuilder().startBooleanToggle(
+                                Component.literal("/gui Command Enabled"),
+                                ModConfig.guiCommandEnabled
+                        ).setDefaultValue(true)
+                        .setTooltip(Component.literal("Determines whether or not the /gui command is enabled (Requires a game restart)"))
+                        .setSaveConsumer(newValue -> ModConfig.guiCommandEnabled = newValue)
                         .build()
         );
 

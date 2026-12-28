@@ -3,6 +3,7 @@ package frostbyteforge.datapackextensions;
 import frostbyteforge.datapackextensions.break_block.BreakBlockAdvancementCriteria;
 import frostbyteforge.datapackextensions.break_block.BreakBlockEnchantmentCriteria;
 import frostbyteforge.datapackextensions.config.ModConfig;
+import frostbyteforge.datapackextensions.gui.GuiCommand;
 import frostbyteforge.datapackextensions.item.DataPackItemGroups;
 import frostbyteforge.datapackextensions.item.DataPackItems;
 import frostbyteforge.datapackextensions.item.SyncDataPackItemsPayload;
@@ -36,6 +37,10 @@ public class DataPackExtensions implements ModInitializer {
 
         BreakBlockEnchantmentCriteria.init();
         BreakBlockAdvancementCriteria.init();
+
+        if (ModConfig.guiCommandEnabled) {
+            GuiCommand.registerGuiCommand();
+        }
 
         PayloadTypeRegistry.clientboundPlay().register(
                 SyncDataPackItemsPayload.TYPE,
