@@ -224,4 +224,12 @@ This mod lets you pass arguments into functions when using `/execute if function
 
 You can do this with the `with_arguments` tag. You can then either pass the arguments directly: `{argument:value}` or give the path to some nbt data: `with entity @s {}` The `{}` grabs the root of the data, so our function can access any nbt value on the entity.
 
-I couldn't think of a good example for this one, but it's pretty self-explanatory.
+**Execute With Arguments Example:**
+
+Using the function:
+`$execute if data entity @s {Health:$(Health)f} run return 1`
+
+You could run the command:
+`/execute if function with_arguments namespace:health_check with entity Player2 {} run kill @s`
+
+That command would kill the entity who ran the command if they have the same amount of health as 'Player2'
