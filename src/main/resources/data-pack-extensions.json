@@ -15,6 +15,7 @@
 		"experimental/PrimaryLevelDataMixin",
 		"ServerCommonPacketListenerImplMixin",
 		"ExecuteCommandMixin",
+		"ServerPlayerMixin"
 	],
 	"client": [
 		"screen/WorldOptionsMixin",

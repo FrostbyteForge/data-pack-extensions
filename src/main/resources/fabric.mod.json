@@ -1,9 +1,9 @@
 {
 	"schemaVersion": 1,
-	"id": "data-packs-menu",
+	"id": "data-packs-extensions",
 	"version": "${version}",
 	"name": "Data Pack Extensions",
-	"description": "Adds a data pack selection screen to the world options menu.",
+	"description": "Adds some useful features relating to data packs.",
 	"authors": [
 		"Frostbyte Forge"
 	],

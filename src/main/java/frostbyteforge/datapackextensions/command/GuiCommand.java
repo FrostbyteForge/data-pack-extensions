@@ -13,9 +13,17 @@ import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
+import java.util.Collections;
+import java.util.Set;
+import java.util.WeakHashMap;
+
 public class GuiCommand {
+    public static Set<AbstractContainerMenu> openedMenus = Collections.newSetFromMap(new WeakHashMap<>());
+
     public static void registerGuiCommand() {
         CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, selection) ->
             dispatcher.register(
@@ -42,6 +50,7 @@ public class GuiCommand {
                                                                                                     }
 
                                                                                                     serverPlayer.openMenu((MenuProvider) blockEntity);
+                                                                                                    openedMenus.add(serverPlayer.containerMenu);
                                                                                                 });
 
                                                                                                 return Command.SINGLE_SUCCESS;
@@ -74,6 +83,7 @@ public class GuiCommand {
                                                                                                     }
 
                                                                                                     serverPlayer.openMenu((MenuProvider) entity);
+                                                                                                    openedMenus.add(serverPlayer.containerMenu);
                                                                                                 });
 
                                                                                                 return Command.SINGLE_SUCCESS;
