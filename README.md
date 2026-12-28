@@ -194,7 +194,7 @@ This feature can be controlled in the mod's settings. There are 3 options:
 
 # /gui Command
 
-This mod adds a /gui command that allows you to open or close a block entity or an entity's gui for a player. This command only supports block entities and entities that extend the `Container` class, so it may not support all entities and block entities with a gui. This feature can be disabled in the mod's settings, but it requires a game restart.
+This mod adds a /gui command that allows you to open or close a block entity or an entity's gui for a player. This command only supports block entities and entities that extend the `MenuProvider` interface, so it may not support all entities and block entities with a gui. This feature can be disabled in the mod's settings, but it requires a game restart.
 
 **Open Block Entity Gui Example:**
 
