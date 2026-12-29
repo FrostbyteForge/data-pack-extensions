@@ -14,7 +14,7 @@ This mod adds a global data packs menu next to the resource packs menu. All data
 
 # Modifying Player Data
 
-This mod bypasses the player check when using /data, so you can modify player data. This feature can be disabled in the mod's settings.
+This mod bypasses the player check when using /data, so you can modify player data. This feature is quite unstable, and may not work for all player data. This feature can be disabled in the mod's settings.
 
 # Mod Check
 
