@@ -11,6 +11,7 @@ import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -43,7 +44,7 @@ public class GuiCommand {
 
                                                                                                     if (!(blockEntity instanceof MenuProvider)) {
                                                                                                         context.getSource().sendFailure(Component.literal("Target block is not a valid menu provider!")
-                                                                                                                .withStyle(ChatFormatting.RED)
+                                                                                                                .withColor(TextColor.RED)
                                                                                                         );
 
                                                                                                         return;
@@ -68,7 +69,7 @@ public class GuiCommand {
                                                                                                         entity = EntityArgument.getEntity(context, "entity");
                                                                                                     } catch (CommandSyntaxException e) {
                                                                                                         context.getSource().sendFailure(Component.literal("Entity not found")
-                                                                                                                .withStyle(ChatFormatting.RED)
+                                                                                                                .withColor(TextColor.RED)
                                                                                                         );
 
                                                                                                         return;
@@ -76,7 +77,7 @@ public class GuiCommand {
 
                                                                                                     if (!(entity instanceof MenuProvider)) {
                                                                                                         context.getSource().sendFailure(Component.literal("Target entity is not a valid menu provider!")
-                                                                                                                .withStyle(ChatFormatting.RED)
+                                                                                                                .withColor(TextColor.RED)
                                                                                                         );
 
                                                                                                         return;
