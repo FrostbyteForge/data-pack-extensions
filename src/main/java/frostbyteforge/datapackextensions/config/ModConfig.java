@@ -25,6 +25,7 @@ public class ModConfig {
     public static boolean customItemsEnabled = true;
     public static boolean guiCommandEnabled = true;
     public static boolean executeWithArguments = true;
+    public static boolean executeDataMatches = true;
     public static int functionPermissionLevel = 2;
 
     public enum clickEventBypass {

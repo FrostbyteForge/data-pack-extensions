@@ -28,12 +28,14 @@ public class DataPackExtensions implements ModInitializer {
     public static final String MOD_ID = "data-pack-extensions";
     public static final Path GLOBAL_DATA_PACKS_DIRECTORY = FabricLoader.getInstance().getGameDir().resolve("datapacks");
     public static boolean executeWithArgs;
+    public static boolean executeDataMatches;
     public static MinecraftServer server;
 
     @Override
     public void onInitialize() {
         ModConfig.loadModConfig();
         executeWithArgs = ModConfig.executeWithArguments;
+        executeDataMatches = ModConfig.executeDataMatches;
 
         BreakBlockEnchantmentCriteria.init();
         BreakBlockAdvancementCriteria.init();

@@ -194,7 +194,7 @@ This feature can be controlled in the mod's settings. There are 3 options:
 
 # /gui Command
 
-This mod adds a /gui command that allows you to open or close a block entity or an entity's gui for a player. This command only supports block entities and entities that extend the `MenuProvider` interface, so it may not support all entities and block entities with a gui. This feature can be disabled in the mod's settings, but it requires a game restart.
+This mod adds a /gui command that allows you to open or close a block entity or an entity's gui for a player. This command only supports block entities and entities that implement the `MenuProvider` interface, so it may not support all entities and block entities with a gui. This feature can be disabled in the mod's settings, but it requires a game restart.
 
 **Open Block Entity Gui Example:**
 
@@ -220,7 +220,7 @@ This mod lets you set the permission level for data pack functions in singleplay
 
 # Execute If Function With Arguments
 
-This mod lets you pass arguments into functions when using `/execute if function <function>` or `/execute unless function <function>` This feature can be disabled in the mod's settings, but it requires a game restart.
+This mod lets you pass arguments into functions when using `/execute if function` or `/execute unless function` This feature can be disabled in the mod's settings, but it requires a game restart.
 
 You can do this with the `with_arguments` tag. You can then either pass the arguments directly: `{argument:value}` or give the path to some nbt data: `with entity @s {}` The `{}` grabs the root of the data, so our function can access any nbt value on the entity.
 
@@ -231,5 +231,17 @@ Using the function:
 
 You could run the command:
 `/execute if function with_arguments namespace:health_check with entity Player2 {} run kill @s`
+
+That command would kill the entity who ran the command if they have the same amount of health as 'Player2'
+
+# Execute If Data Matches
+
+This mod lets you compare data when using `/execute if data` or `/execute unless data` This feature can be disabled in the mod's settings, but it requires a game restart.
+
+You can do this by using the `matches` tag. You then pass two NBT sources to compare. You can use the `{}` for the path to grab the root of the source's data, so you could check if two sources share **all** of their data.
+
+**Execute If Data Matches Example:**
+
+`/execute if data matches entity @s Health entity Player2 Health run kill @s`
 
 That command would kill the entity who ran the command if they have the same amount of health as 'Player2'

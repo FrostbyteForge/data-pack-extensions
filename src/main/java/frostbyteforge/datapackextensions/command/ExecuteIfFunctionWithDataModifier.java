@@ -3,7 +3,6 @@ package frostbyteforge.datapackextensions.command;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.context.ContextChain;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import me.shedaniel.cloth.clothconfig.shadowed.blue.endless.jankson.annotation.Nullable;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.arguments.CompoundTagArgument;
 import net.minecraft.commands.arguments.NbtPathArgument;
@@ -23,7 +22,7 @@ import java.util.List;
 
 public record ExecuteIfFunctionWithDataModifier(
         boolean expected,
-        @Nullable ArgProvider<DataAccessor> sourceProvider
+        ArgProvider<DataAccessor> sourceProvider
 ) implements CustomModifierExecutor.ModifierAdapter<CommandSourceStack> {
     @Override
     public void apply(

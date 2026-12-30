@@ -19,6 +19,7 @@ public class ConfigScreen {
                 .setParentScreen(parent);
 
         ConfigCategory generalCategory = configBuilder.getOrCreateCategory(Component.literal("General"));
+        ConfigCategory commandCategory = configBuilder.getOrCreateCategory(Component.literal("Commands"));
         ConfigCategory bypassCategory = configBuilder.getOrCreateCategory(Component.literal("Bypasses"));
 
         generalCategory.addEntry(configBuilder.entryBuilder().startBooleanToggle(
@@ -57,7 +58,7 @@ public class ConfigScreen {
                         .build()
         );
 
-        generalCategory.addEntry(configBuilder.entryBuilder().startBooleanToggle(
+        commandCategory.addEntry(configBuilder.entryBuilder().startBooleanToggle(
                                 Component.literal("/gui Command Enabled"),
                                 ModConfig.guiCommandEnabled
                         ).setDefaultValue(true)
@@ -66,7 +67,7 @@ public class ConfigScreen {
                         .build()
         );
 
-        generalCategory.addEntry(configBuilder.entryBuilder().startBooleanToggle(
+        commandCategory.addEntry(configBuilder.entryBuilder().startBooleanToggle(
                                 Component.literal("Execute With Arguments"),
                                 ModConfig.executeWithArguments
                         ).setDefaultValue(true)
@@ -75,7 +76,16 @@ public class ConfigScreen {
                         .build()
         );
 
-        bypassCategory.addEntry(configBuilder.entryBuilder().startBooleanToggle(
+        commandCategory.addEntry(configBuilder.entryBuilder().startBooleanToggle(
+                                Component.literal("Execute If Data Matches"),
+                                ModConfig.executeDataMatches
+                        ).setDefaultValue(true)
+                        .setTooltip(Component.literal("Determines whether or not the /execute if data can check if data matches (Requires a game restart)"))
+                        .setSaveConsumer(newValue -> ModConfig.executeDataMatches = newValue)
+                        .build()
+        );
+
+        commandCategory.addEntry(configBuilder.entryBuilder().startBooleanToggle(
                                 Component.literal("Can Modify Player Data"),
                                 ModConfig.canModifyPlayerData
                         ).setDefaultValue(true)
