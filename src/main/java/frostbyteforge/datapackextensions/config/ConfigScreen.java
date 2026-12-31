@@ -137,13 +137,7 @@ public class ConfigScreen {
         );
 
 
-        configBuilder.setSavingRunnable(() -> {
-            ModConfig.saveModConfig();
-
-            if (DataPackExtensions.server != null) {
-                DataPackExtensions.server.reloadResources(DataPackExtensions.server.getPackRepository().getSelectedIds());
-            }
-        });
+        configBuilder.setSavingRunnable(ModConfig::saveModConfig);
 ;
         return configBuilder.build();
     }

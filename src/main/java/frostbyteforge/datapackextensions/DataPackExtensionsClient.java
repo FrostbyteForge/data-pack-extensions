@@ -35,6 +35,8 @@ public class DataPackExtensionsClient implements ClientModInitializer {
 
     public static Map<String, KeyMapping> keyMappings = new HashMap<>();
 
+    private static boolean pendingCreativeTabsReload = false;
+
     @Override
     public void onInitializeClient() {
         registerKeybinds();
@@ -106,9 +108,15 @@ public class DataPackExtensionsClient implements ClientModInitializer {
                     DataPackItemGroups.dataPackItemGroups.clear();
                     DataPackItemGroups.dataPackItemGroups.addAll(payload.dataPackItemGroups());
 
-                    reloadCreativeTabs(context.client());
+                    pendingCreativeTabsReload = true;
                 })
         );
+
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            if (pendingCreativeTabsReload) {
+                reloadCreativeTabs(client);
+            }
+        });
 
         BuiltInRegistries.CREATIVE_MODE_TAB.registryKeySet().forEach(creativeModeTab -> {
             CreativeModeTabEvents.modifyOutputEvent(creativeModeTab).register(output -> {
@@ -137,6 +145,8 @@ public class DataPackExtensionsClient implements ClientModInitializer {
 
     private static void reloadCreativeTabs(Minecraft client) {
         if (client.level != null && client.player != null) {
+            pendingCreativeTabsReload = false;
+
             FeatureFlagSet enabledFeatures = client.player.connection.enabledFeatures();
             boolean hasPermissions = client.player.canUseGameMasterBlocks();
             HolderLookup.Provider registries = client.level.registryAccess();

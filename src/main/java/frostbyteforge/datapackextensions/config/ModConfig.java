@@ -52,5 +52,9 @@ public class ModConfig {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+
+        if (DataPackExtensions.server != null) {
+            DataPackExtensions.server.reloadResources(DataPackExtensions.server.getPackRepository().getSelectedIds());
+        }
     }
 }
